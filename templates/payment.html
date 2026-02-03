@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ============ PAGE-SPECIFIC CSS ============ -->
+<style>
+    body {
+        background-image: url("data:image/svg+xml;utf8,
+        <svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'>
+            <defs>
+                <linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
+                    <stop offset='0%' stop-color='%23eef2ff'/>
+                    <stop offset='100%' stop-color='%23f8fafc'/>
+                </linearGradient>
+            </defs>
+            <rect width='100%' height='100%' fill='url(%23g)'/>
+            <text x='50%' y='50%' text-anchor='middle'
+                  fill='%23c7d2fe' font-size='48'>PAYMENT</text>
+        </svg>");
+        background-size: cover;
+    }
+
+    .payment-box {
+        max-width: 800px;
+        margin: 30px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    .payment-box h2 {
+        text-align: center;
+        color: #1e293b;
+        margin-bottom: 10px;
+    }
+
+    .payment-box p {
+        text-align: center;
+        color: #475569;
+        margin-bottom: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        padding: 14px;
+        border: 1px solid #e5e7eb;
+        text-align: center;
+    }
+
+    th {
+        background: #e0e7ff;
+    }
+
+    button {
+        padding: 8px 16px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #1d4ed8;
+    }
+
+    button[disabled] {
+        background: #9ca3af;
+        cursor: not-allowed;
+    }
+
+    .note {
+        margin-top: 15px;
+        text-align: center;
+        font-size: 14px;
+        color: #64748b;
+    }
+</style>
+
+<!-- ============ PAGE CONTENT ============ -->
+<div class="payment-box">
+    <h2>Choose Your Plan</h2>
+    <p>Demo mode: payment will be marked successful instantly.</p>
+
+    <table>
+        <tr>
+            <th>Plan</th>
+            <th>Price</th>
+            <th>Features</th>
+            <th>Action</th>
+        </tr>
+
+        <!-- BASIC PLAN -->
+        <tr>
+            <td><b>Basic</b></td>
+            <td>₹0</td>
+            <td>
+                ✔ View Vehicles<br>
+                ✔ Contact Support
+            </td>
+            <td>
+                {% if current_plan == "basic" %}
+                    <button disabled>Current Plan</button>
+                {% else %}
+                    <button disabled>Included</button>
+                {% endif %}
+            </td>
+        </tr>
+
+        <!-- PRO PLAN -->
+        <tr>
+            <td><b>Pro</b></td>
+            <td>₹999 / year</td>
+            <td>
+                ✔ Add / Edit / Delete Vehicles<br>
+                ✔ Admin Dashboard<br>
+                ✔ Priority Support
+            </td>
+            <td>
+                {% if current_plan == "pro" %}
+                    <button disabled>Payment Successful ✔</button>
+                {% else %}
+                    <form method="POST" action="/demo-payment-success"
+                          onsubmit="return confirmPayment()">
+                        <button>Pay ₹999 (Demo)</button>
+                    </form>
+                {% endif %}
+            </td>
+        </tr>
+    </table>
+
+    <p class="note">🧪 Demo Mode: No real money is charged.</p>
+</div>
+
+<!-- ============ PAGE-SPECIFIC JS ============ -->
+<script>
+    function confirmPayment() {
+        return confirm(
+            "This is a demo payment.\nNo real money will be charged.\n\nContinue?"
+        );
+    }
+</script>
+
+{% endblock %}

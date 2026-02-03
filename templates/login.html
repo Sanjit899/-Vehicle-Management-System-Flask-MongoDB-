@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ============ LOGIN PAGE CSS ============ -->
+<style>
+    .login-box {
+        max-width: 400px;
+        margin: 60px auto;
+        padding: 25px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    .login-box h2 {
+        margin-bottom: 20px;
+        color: #1e293b;
+    }
+
+    .login-box input {
+        width: 90%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #cbd5e1;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+    .login-box button {
+        width: 95%;
+        padding: 10px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 15px;
+    }
+
+    .login-box button:hover {
+        background: #1d4ed8;
+    }
+
+    .login-box a {
+        display: block;
+        margin-top: 15px;
+        color: #2563eb;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .login-box a:hover {
+        text-decoration: underline;
+    }
+
+    .error {
+        color: red;
+        font-size: 13px;
+        margin-bottom: 10px;
+        display: none;
+    }
+</style>
+
+<!-- ============ LOGIN PAGE HTML ============ -->
+<div class="login-box">
+    <h2>Login</h2>
+
+    <p class="error" id="error-msg">Please fill in all fields</p>
+
+    <form method="POST" onsubmit="return validateLogin()">
+        <input id="username" name="username" placeholder="Username">
+        <input id="password" type="password" name="password" placeholder="Password">
+        <button>Login</button>
+    </form>
+
+    <a href="/register">Create Account</a>
+</div>
+
+<!-- ============ LOGIN PAGE JS ============ -->
+<script>
+    function validateLogin() {
+        const user = document.getElementById("username").value.trim();
+        const pass = document.getElementById("password").value.trim();
+
+        if (user === "" || pass === "") {
+            document.getElementById("error-msg").style.display = "block";
+            return false;
+        }
+        return true;
+    }
+</script>
+
+{% endblock %}

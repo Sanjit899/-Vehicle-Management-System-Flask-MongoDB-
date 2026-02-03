@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ================= PAGE CSS ================= -->
+<style>
+    .msg-wrapper {
+        max-width: 1000px;
+        margin: 30px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .msg-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .msg-header img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .msg-header h2 {
+        margin: 0;
+        color: #1e293b;
+    }
+
+    .search-box input,
+    .send-box input,
+    .send-box textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        margin-bottom: 12px;
+    }
+
+    .send-box textarea {
+        resize: vertical;
+        height: 100px;
+    }
+
+    .send-box button {
+        padding: 10px 18px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .send-box button:hover {
+        background: #1d4ed8;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    th, td {
+        padding: 12px;
+        border: 1px solid #e5e7eb;
+        text-align: left;
+    }
+
+    th {
+        background: #e0e7ff;
+    }
+
+    tr:hover {
+        background: #f8fafc;
+    }
+
+    .email {
+        color: #2563eb;
+        font-weight: 500;
+    }
+
+    .divider {
+        margin: 30px 0;
+        border-top: 2px dashed #e5e7eb;
+    }
+
+    .success {
+        color: green;
+        margin-bottom: 10px;
+        font-size: 14px;
+    }
+
+    .empty {
+        text-align: center;
+        color: #64748b;
+        padding: 30px;
+        font-size: 16px;
+    }
+</style>
+
+<!-- ================= PAGE CONTENT ================= -->
+<div class="msg-wrapper">
+
+    <!-- HEADER -->
+    <div class="msg-header">
+        <img src="data:image/svg+xml;utf8,
+        <svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'>
+            <rect width='60' height='60' rx='10' fill='%23e0e7ff'/>
+            <text x='12' y='38' font-size='22' fill='%231e293b'>MSG</text>
+        </svg>">
+        <h2>Contact Admin</h2>
+    </div>
+
+    <!-- SEND MESSAGE FORM -->
+    <div class="send-box">
+        {% if success %}
+            <p class="success">✅ Message sent successfully!</p>
+        {% endif %}
+
+        <form method="POST" onsubmit="return validateMessage()">
+            <input type="text" name="name" id="name" placeholder="Your Name">
+            <input type="email" name="email" id="email" placeholder="Your Email">
+            <textarea name="message" id="message" placeholder="Write your message here..."></textarea>
+            <button>Send Message</button>
+        </form>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ADMIN VIEW -->
+    {% if session.get("role") == "admin" %}
+        <h3>Received Messages</h3>
+
+        {% if messages %}
+            <div class="search-box">
+                <input type="text" id="search" placeholder="Search messages..."
+                       onkeyup="filterMessages()">
+            </div>
+
+            <table id="msgTable">
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Message</th>
+                </tr>
+
+                {% for m in messages %}
+                <tr>
+                    <td>{{ m.name }}</td>
+                    <td class="email">{{ m.email }}</td>
+                    <td>{{ m.message }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <div class="empty">📭 No messages yet.</div>
+        {% endif %}
+    {% endif %}
+
+</div>
+
+<!-- ================= PAGE JS ================= -->
+<script>
+    function validateMessage() {
+        const n = document.getElementById("name").value.trim();
+        const e = document.getElementById("email").value.trim();
+        const m = document.getElementById("message").value.trim();
+
+        if (n === "" || e === "" || m === "") {
+            alert("All fields are required.");
+            return false;
+        }
+        return true;
+    }
+
+    function filterMessages() {
+        const input = document.getElementById("search").value.toLowerCase();
+        const rows = document.querySelectorAll("#msgTable tr");
+
+        rows.forEach((row, index) => {
+            if (index === 0) return;
+            row.style.display = row.innerText.toLowerCase().includes(input)
+                ? ""
+                : "none";
+        });
+    }
+</script>
+
+{% endblock %}

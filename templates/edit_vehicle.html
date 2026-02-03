@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ================= PAGE CSS ================= -->
+<style>
+    .form-wrapper {
+        max-width: 500px;
+        margin: 30px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .form-wrapper h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #1e293b;
+    }
+
+    .form-wrapper input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+    }
+
+    .form-wrapper button {
+        width: 100%;
+        padding: 12px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 15px;
+    }
+
+    .form-wrapper button:hover {
+        background: #1d4ed8;
+    }
+
+    .note {
+        font-size: 13px;
+        color: #64748b;
+        text-align: center;
+        margin-top: 10px;
+    }
+</style>
+
+<!-- ================= PAGE CONTENT ================= -->
+<div class="form-wrapper">
+    <h2>Edit Vehicle</h2>
+
+    <form method="POST" onsubmit="return validateEdit()">
+        <input type="text" name="vehicle_number" id="vehicle_number"
+               value="{{ vehicle.vehicle_number }}">
+
+        <input type="text" name="owner_name" id="owner_name"
+               value="{{ vehicle.owner_name }}">
+
+        <input type="text" name="vehicle_type" id="vehicle_type"
+               value="{{ vehicle.vehicle_type }}">
+
+        <input type="text" name="model" id="model"
+               value="{{ vehicle.model }}">
+
+        <input type="text" name="year" id="year"
+               value="{{ vehicle.year }}">
+
+        <button>Update Vehicle</button>
+    </form>
+
+    <p class="note">⚠️ Changes will overwrite existing vehicle data</p>
+</div>
+
+<!-- ================= PAGE JS ================= -->
+<script>
+    function validateEdit() {
+        const fields = ["vehicle_number", "owner_name", "vehicle_type", "model", "year"];
+
+        for (let id of fields) {
+            if (document.getElementById(id).value.trim() === "") {
+                alert("All fields must be filled");
+                return false;
+            }
+        }
+
+        return confirm("Are you sure you want to update this vehicle?");
+    }
+</script>
+
+{% endblock %}

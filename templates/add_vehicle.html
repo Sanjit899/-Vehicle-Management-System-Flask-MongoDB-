@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ================= PAGE CSS ================= -->
+<style>
+    .form-wrapper {
+        max-width: 500px;
+        margin: 30px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .form-wrapper h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #1e293b;
+    }
+
+    .form-wrapper input[type="text"],
+    .form-wrapper input[type="file"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+    }
+
+    .form-wrapper button {
+        width: 100%;
+        padding: 12px;
+        background: #16a34a;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 15px;
+    }
+
+    .form-wrapper button:hover {
+        background: #15803d;
+    }
+
+    .preview {
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    .preview img {
+        max-width: 100%;
+        max-height: 200px;
+        border-radius: 8px;
+        display: none;
+    }
+</style>
+
+<!-- ================= PAGE CONTENT ================= -->
+<div class="form-wrapper">
+    <h2>Add Vehicle</h2>
+
+    <form method="POST" enctype="multipart/form-data" onsubmit="return validateForm()">
+        <input type="text" name="vehicle_number" id="vehicle_number" placeholder="Vehicle Number">
+        <input type="text" name="owner_name" id="owner_name" placeholder="Owner Name">
+        <input type="text" name="vehicle_type" id="vehicle_type" placeholder="Type (Car / Bike)">
+        <input type="text" name="model" id="model" placeholder="Model">
+        <input type="text" name="year" id="year" placeholder="Year">
+
+        <label>Vehicle Image:</label>
+        <input type="file" name="image" id="image" accept="image/*" onchange="previewImage()">
+
+        <div class="preview">
+            <img id="imgPreview">
+        </div>
+
+        <br>
+        <button>Add Vehicle</button>
+    </form>
+</div>
+
+<!-- ================= PAGE JS ================= -->
+<script>
+    function previewImage() {
+        const file = document.getElementById("image").files[0];
+        const preview = document.getElementById("imgPreview");
+
+        if (file) {
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = "block";
+        }
+    }
+
+    function validateForm() {
+        const fields = ["vehicle_number", "owner_name", "vehicle_type", "model", "year"];
+
+        for (let id of fields) {
+            if (document.getElementById(id).value.trim() === "") {
+                alert("Please fill all fields");
+                return false;
+            }
+        }
+        return true;
+    }
+</script>
+
+{% endblock %}

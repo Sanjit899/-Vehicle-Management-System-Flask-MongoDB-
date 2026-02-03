@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vehicle Management System</title>
+
+    <!-- ================= CSS (INLINE) ================= -->
+    <style>
+        :root {
+            --bg: #f4f6f8;
+            --text: #000000;
+            --card: #ffffff;
+            --header: #1e293b;
+            --nav: #334155;
+            --table-head: #e5e7eb;
+            --btn: #2563eb;
+            --btn-hover: #1d4ed8;
+        }
+
+        body.dark-mode {
+            --bg: #0f172a;
+            --text: #e5e7eb;
+            --card: #020617;
+            --header: #020617;
+            --nav: #020617;
+            --table-head: #1e293b;
+            --btn: #38bdf8;
+            --btn-hover: #0ea5e9;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        header {
+            background: var(--header);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        nav {
+            background: var(--nav);
+            padding: 10px 30px;
+        }
+
+        nav a {
+            color: white;
+            margin-right: 15px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        nav .right {
+            float: right;
+        }
+
+        .theme-btn {
+            float: right;
+            margin-left: 15px;
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        main {
+            padding: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card);
+        }
+
+        th, td {
+            border: 1px solid #64748b;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--table-head);
+        }
+
+        button {
+            padding: 6px 14px;
+            border: none;
+            background: var(--btn);
+            color: white;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background: var(--btn-hover);
+        }
+
+        button[disabled] {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        footer {
+            background: var(--header);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 40px;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+        }
+
+        .delete-btn:hover {
+            background: #b91c1c;
+        }
+    </style>
+
+    <!-- ================= JS (INLINE) ================= -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // Restore theme
+            if (localStorage.getItem("theme") === "dark") {
+                document.body.classList.add("dark-mode");
+            }
+
+            // Delete confirm
+            document.querySelectorAll(".delete-btn").forEach(btn => {
+                btn.addEventListener("click", function (e) {
+                    if (!confirm("Are you sure you want to delete this item?")) {
+                        e.preventDefault();
+                    }
+                });
+            });
+        });
+
+        function toggleTheme() {
+            document.body.classList.toggle("dark-mode");
+
+            if (document.body.classList.contains("dark-mode")) {
+                localStorage.setItem("theme", "dark");
+            } else {
+                localStorage.setItem("theme", "light");
+            }
+        }
+    </script>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+    <img src="{{ url_for('static', filename='images/logo.png') }}"
+     alt="VMS Logo"
+     style="height:40px;">
+
+    <h1>Vehicle Management System</h1>
+</header>
+
+<!-- ================= NAVBAR ================= -->
+<nav>
+    <a href="/">Home</a>
+
+    {% if session.get("role") == "admin" %}
+        <a href="/admin-dashboard">Admin Dashboard</a>
+    {% endif %}
+
+    <a href="/contact">Contact</a>
+    <a href="/payment">Payment</a>
+
+    <button class="theme-btn" onclick="toggleTheme()">🌙 / ☀️</button>
+
+    {% if session.get("user_id") %}
+        <a href="/logout" class="right">Logout</a>
+    {% else %}
+        <a href="/login" class="right">Login</a>
+    {% endif %}
+</nav>
+
+<!-- ================= PAGE CONTENT ================= -->
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    <p>© 2026 Vehicle Management System</p>
+</footer>
+
+</body>
+</html>

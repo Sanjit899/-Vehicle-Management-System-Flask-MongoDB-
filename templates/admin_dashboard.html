@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ================= ADMIN DASHBOARD CSS ================= -->
+<style>
+    .admin-wrapper {
+        max-width: 1000px;
+        margin: 30px auto;
+    }
+
+    .admin-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        background: #1e293b;
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .admin-header img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .admin-header h2 {
+        margin: 0;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        margin-top: 25px;
+    }
+
+    .card {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    .card h3 {
+        margin-bottom: 10px;
+        color: #334155;
+    }
+
+    .card span {
+        font-size: 32px;
+        font-weight: bold;
+        color: #2563eb;
+    }
+
+    .actions {
+        margin-top: 30px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .action-btn {
+        display: block;
+        padding: 15px;
+        background: #2563eb;
+        color: white;
+        text-decoration: none;
+        text-align: center;
+        border-radius: 8px;
+        font-size: 16px;
+    }
+
+    .action-btn:hover {
+        background: #1d4ed8;
+    }
+
+    .logout {
+        margin-left: auto;
+        color: white;
+        text-decoration: underline;
+        font-size: 14px;
+    }
+</style>
+
+<!-- ================= ADMIN DASHBOARD HTML ================= -->
+<div class="admin-wrapper">
+
+    <div class="admin-header">
+        <!-- INLINE SVG IMAGE -->
+        <img src="data:image/svg+xml;utf8,
+        <svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'>
+            <circle cx='30' cy='30' r='30' fill='%23ffffff'/>
+            <text x='18' y='38' font-size='20' fill='%23000'>ADM</text>
+        </svg>">
+
+        <h2>Admin Dashboard</h2>
+
+        <a href="/logout" class="logout">Logout</a>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="card">
+            <h3>Total Users</h3>
+            <span id="users">{{ total_users }}</span>
+        </div>
+
+        <div class="card">
+            <h3>Total Vehicles</h3>
+            <span id="vehicles">{{ total_vehicles }}</span>
+        </div>
+
+        <div class="card">
+            <h3>Contact Messages</h3>
+            <span id="messages">{{ total_messages }}</span>
+        </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="actions">
+        <a href="/" class="action-btn">📋 Manage Vehicles</a>
+        <a href="/contact-messages" class="action-btn">📨 View Messages</a>
+        <a href="/register" class="action-btn">➕ Create User / Admin</a>
+    </div>
+
+</div>
+
+<!-- ================= ADMIN DASHBOARD JS ================= -->
+<script>
+    // Simple number animation
+    function animateCount(id, end) {
+        let start = 0;
+        const el = document.getElementById(id);
+        const interval = setInterval(() => {
+            start++;
+            el.textContent = start;
+            if (start >= end) clearInterval(interval);
+        }, 20);
+    }
+
+    animateCount("users", {{ total_users }});
+    animateCount("vehicles", {{ total_vehicles }});
+    animateCount("messages", {{ total_messages }});
+</script>
+
+{% endblock %}
